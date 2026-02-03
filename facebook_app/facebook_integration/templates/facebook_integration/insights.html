@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insights</title>
+    <style>
+        /* Add your CSS styling here */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Insights</h1>
+    
+    <h2>Feed</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Created Date (UTC)</th>
+            <th>Time (UTC)</th>
+            <th>Message</th>
+        </tr>
+        {% for post in feed.data %}
+        <tr>
+            <td>{{ post.id }}</td>
+            <td>{{ post.created_time|slice:":10" }}</td>
+            <td>{{ post.created_time|slice:"11:19" }} (UTC)</td>
+            <td>{{ post.message }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <h2>Fan Count</h2>
+    <p>{{ fan_count }}</p>
+    
+    <h2>Unique Page Impressions</h2>
+    <h3>Daily Reach</h3>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Value</th>
+        </tr>
+        {% for value in impressions.data.0.values %}
+        <tr>
+            <td>{{ value.end_time|slice:":10" }}</td>
+            <td>{{ value.value }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <h3>Weekly Reach</h3>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Value</th>
+        </tr>
+        {% for value in impressions.data.1.values %}
+        <tr>
+            <td>{{ value.end_time|slice:":10" }}</td>
+            <td>{{ value.value }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <h2>Post Metrics Insights</h2>
+    
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

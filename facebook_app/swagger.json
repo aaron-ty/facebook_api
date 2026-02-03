@@ -1,0 +1,451 @@
+openapi: 3.0.0
+info:
+  title: Social Media API
+  version: 1.0.0
+  description: API for posting messages, photos, reels, stories, comments, and retrieving insights on Facebook and Instagram.
+servers:
+  - url: /api
+paths:
+  /post_message/:
+    post:
+      summary: Post a message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - message
+              properties:
+                message:
+                  type: string
+                  example: "Hello, world!"
+      responses:
+        '201':
+          description: Message posted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "Message posted successfully!"
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Message is required."
+  /post_photo/:
+    post:
+      summary: Post a photo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - photo
+                - caption
+              properties:
+                photo:
+                  type: string
+                  example: "https://example.com/photo.jpg"
+                caption:
+                  type: string
+                  example: "Beautiful day!"
+      responses:
+        '201':
+          description: Photo posted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "Photo posted successfully!"
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Photo and caption are required."
+  /post_reel/:
+    post:
+      summary: Post a reel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - video
+                - caption
+              properties:
+                video:
+                  type: string
+                  example: "https://example.com/video.mp4"
+                caption:
+                  type: string
+                  example: "Check out this reel!"
+      responses:
+        '201':
+          description: Reel posted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "Reel posted successfully!"
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Video and caption are required."
+  /post_story/:
+    post:
+      summary: Post a story
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - image
+                - caption
+              properties:
+                image:
+                  type: string
+                  example: "https://example.com/image.jpg"
+                caption:
+                  type: string
+                  example: "Story time!"
+      responses:
+        '201':
+          description: Story posted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "Story posted successfully!"
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Image and caption are required."
+  /comment/:
+    post:
+      summary: Add a comment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - post_id
+                - comment
+              properties:
+                post_id:
+                  type: string
+                  example: "1234567890"
+                comment:
+                  type: string
+                  example: "Great post!"
+      responses:
+        '201':
+          description: Comment added successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "Comment added successfully!"
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Post ID and comment are required."
+  /post_content/:
+    post:
+      summary: Post content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - content_type
+                - media_url
+              properties:
+                content_type:
+                  type: string
+                  example: "image"
+                media_url:
+                  type: string
+                  example: "https://example.com/image.jpg"
+                caption:
+                  type: string
+                  example: "Amazing content!"
+      responses:
+        '201':
+          description: Content posted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "Content posted successfully!"
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Content type and media URL are required."
+  /insights/:
+    get:
+      summary: Get insights
+      parameters:
+        - in: query
+          name: page_id
+          schema:
+            type: string
+          required: true
+          description: ID of the Facebook page
+        - in: query
+          name: post_id
+          schema:
+            type: string
+          required: true
+          description: ID of the Facebook post
+      responses:
+        '200':
+          description: Insights retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  feed:
+                    type: object
+                    example: {...}
+                  fan_count:
+                    type: integer
+                    example: 1000
+                  impressions:
+                    type: integer
+                    example: 2000
+                  multiple_insights:
+                    type: object
+                    example: {...}
+                  post_metrics_insights:
+                    type: object
+                    example: {...}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "page_id and post_id are required."
+  /instagram/user_media/:
+    get:
+      summary: Get Instagram user media
+      responses:
+        '200':
+          description: Media retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      example: "17896450804032145"
+                    media_type:
+                      type: string
+                      example: "IMAGE"
+                    media_url:
+                      type: string
+                      example: "https://example.com/image.jpg"
+                    timestamp:
+                      type: string
+                      example: "2024-05-20T00:00:00+0000"
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Error message"
+  /instagram/user_insights/:
+    get:
+      summary: Get Instagram user insights
+      responses:
+        '200':
+          description: Insights retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  followers_count:
+                    type: integer
+                    example: 500
+                  media_count:
+                    type: integer
+                    example: 20
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Error message"
+  /instagram/media_insights/{media_id}/:
+    get:
+      summary: Get Instagram media insights
+      parameters:
+        - in: path
+          name: media_id
+          schema:
+            type: string
+          required: true
+          description: ID of the Instagram media
+      responses:
+        '200':
+          description: Insights retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  engagement:
+                    type: integer
+                    example: 100
+                  impressions:
+                    type: integer
+                    example: 200
+                  reach:
+                    type: integer
+                    example: 150
+                  saved:
+                    type: integer
+                    example: 20
+                  video_views:
+                    type: integer
+                    example: 50
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Error message"
+  /post_instagram_image/:
+    post:
+      summary: Post an Instagram image
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - image_url
+                - caption
+              properties:
+                image_url:
+                  type: string
+                  example: "https://example.com/image.jpg"
+                caption:
+                  type: string
+                  example: "Beautiful image!"
+      responses:
+        '201':
+          description: Image posted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "Image posted successfully on Instagram!"
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Image URL and caption are required."
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Failed to post image on Instagram."

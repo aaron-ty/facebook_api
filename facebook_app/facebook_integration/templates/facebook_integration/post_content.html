@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Content</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        #caption-div {
+            display: none;
+        }
+        button[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Post Content to Instagram</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="id_content_type">Select Content Type:</label>
+        {{ form.content_type }}
+        <br><br>
+        <label for="id_media_url">Media URL:</label>
+        {{ form.media_url }}
+        <br><br>
+        <div id="caption-div">
+            <label for="id_caption">Caption:</label>
+            {{ form.caption }}
+        </div>
+        <br><br>
+        <button type="submit">Post Content</button>
+    </form>
+    <script>
+        document.getElementById('id_content_type').addEventListener('change', function() {
+            if (this.value === 'IMAGE' || this.value === 'REELS') {
+                document.getElementById('caption-div').style.display = 'block';
+            } else {
+                document.getElementById('caption-div').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

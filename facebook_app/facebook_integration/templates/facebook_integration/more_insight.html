@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post Metrics Insights</title>
+</head>
+<body>
+    <h1>Post Metrics Insights for Post ID: {{ post_id }}</h1>
+    <h2>Post Metrics</h2>
+    <pre>{{ post_metrics_insights|pprint }}</pre>
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Insights</title>
+</head>
+<body>
+    <h1>User Insights</h1>
+    <ul>
+        {% for insight in user_insights %}
+        <li>
+            <strong>Title:</strong> {{ insight.title }}<br>
+            <strong>Period:</strong> {{ insight.period }}<br>
+            <strong>Value:</strong> {{ insight.values.0.value }}<br>
+            <strong>End Time:</strong> {{ insight.values.0.end_time }}<br>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

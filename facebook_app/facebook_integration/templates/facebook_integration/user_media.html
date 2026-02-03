@@ -1,0 +1,28 @@
+<!-- user_media.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Media</title>
+</head>
+<body>
+    <h1>User Media</h1>
+    <ul>
+        {% for media in media_data %}
+            <li>
+                <p><strong>Post ID:</strong> {{ media.id }}</p>
+                <p><strong>Caption:</strong> {{ media.caption }}</p>
+                <p><strong>Media Type:</strong> {{ media.media_type }}</p>
+                <p><strong>Media URL:</strong> <a href="{{ media.media_url }}">{{ media.media_url }}</a></p>
+                <p><strong>Permalink:</strong> <a href="{{ media.permalink }}">{{ media.permalink }}</a></p>
+                <p><strong>Thumbnail URL:</strong> <img src="{{ media.thumbnail_url }}" alt="Thumbnail"></p>
+                <p><strong>Posted at:</strong> {{ media.timestamp }}</p>
+                <p><strong>Username:</strong> {{ media.username }}</p>
+                <!-- Add more fields as needed -->
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
